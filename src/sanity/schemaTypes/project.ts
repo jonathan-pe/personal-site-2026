@@ -73,7 +73,20 @@ export const project = defineType({
       ],
     }),
     defineField({
-      name: "highlights",
+      name: "features",
+      title: "What it does",
+      type: "array",
+      of: [defineArrayMember({ type: "text", rows: 3 })],
+    }),
+    defineField({
+      name: "challenges",
+      title: "What was hard",
+      type: "array",
+      of: [defineArrayMember({ type: "text", rows: 3 })],
+    }),
+    defineField({
+      name: "learnings",
+      title: "What I learned",
       type: "array",
       of: [defineArrayMember({ type: "text", rows: 3 })],
     }),
