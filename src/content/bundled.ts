@@ -286,18 +286,18 @@ export const bundledProjects: Project[] = [
     seo: null
   },
   {
-    slug: "kinshipr",
-    title: "kinshipr",
+    slug: "kndro",
+    title: "kndro",
     summary: "Plan events with friends and relive them through shared photos.",
     status: "in-development",
     liveUrl: null,
     repositories: [
       {
-        name: "kinshipr Web App",
+        name: "kndro Web App",
         url: "https://github.com/jonathan-pe/kinshipr"
       },
       {
-        name: "kinshipr Mobile App",
+        name: "kndro Mobile App",
         url: "https://github.com/jonathan-pe/kinshipr-mobile"
       }
     ],

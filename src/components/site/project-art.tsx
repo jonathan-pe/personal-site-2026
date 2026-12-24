@@ -78,7 +78,7 @@ function TinySiteArt() {
 const art: Record<string, { background: string; Art: React.ComponentType }> = {
   pulse: { background: "bg-primary", Art: StreakArt },
   "5-oclock-somewhere": { background: "bg-screen", Art: FiveOClockCity },
-  kinshipr: { background: "bg-secondary", Art: FriendsArt },
+  kndro: { background: "bg-secondary", Art: FriendsArt },
   "personal-site-2025": { background: "bg-key-side dark:bg-accent", Art: TinySiteArt },
 };
 
