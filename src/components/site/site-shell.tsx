@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/content/site";
 
 import { GitHubIcon, LinkedInIcon } from "./brand-icons";
+import { ExternalLink } from "./external-link";
 import { ThemeSwitch } from "./theme-switch";
 
 const contacts = [
@@ -35,21 +36,25 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <footer className="flex flex-wrap items-center justify-between gap-x-10 gap-y-4 border-t pt-7">
         <span className="text-xl font-semibold">Say hello</span>
         <ul className="flex gap-3.5">
-          {contacts.map(({ label, href, Icon }) => (
-            <li key={label}>
-              <a
-                href={href}
-                aria-label={label}
-                title={label}
-                className={cn(
-                  buttonVariants({ variant: "secondary" }),
-                  "key size-12 border-0",
-                )}
-              >
-                <Icon className="size-[22px]" aria-hidden="true" />
-              </a>
-            </li>
-          ))}
+          {contacts.map(({ label, href, Icon }) => {
+            // Email opens the visitor's mail app, so it needs no new tab.
+            const Anchor = href.startsWith("mailto:") ? "a" : ExternalLink;
+            return (
+              <li key={label}>
+                <Anchor
+                  href={href}
+                  title={label}
+                  className={cn(
+                    buttonVariants({ variant: "secondary" }),
+                    "key size-12 border-0",
+                  )}
+                >
+                  <Icon className="size-[22px]" aria-hidden="true" />
+                  <span className="sr-only">{label}</span>
+                </Anchor>
+              </li>
+            );
+          })}
         </ul>
       </footer>
     </div>

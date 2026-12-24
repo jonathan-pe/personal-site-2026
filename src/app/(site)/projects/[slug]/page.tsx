@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { cn } from "cn";
 
 import { DetailPage, Fact, ListSection } from "@/components/site/detail-page";
+import { ExternalLink } from "@/components/site/external-link";
 import { ProjectArt } from "@/components/site/project-art";
 import { buttonVariants } from "@/components/ui/button";
 import { getProject, getProjects } from "@/content";
@@ -56,16 +57,19 @@ export default async function ProjectPage({
           {(liveUrl || repositories.length > 0) && (
             <div className="flex flex-wrap gap-x-3 gap-y-4 pt-4 pb-5">
               {liveUrl && (
-                <a href={liveUrl} className={cn(
+                <ExternalLink
+                  href={liveUrl}
+                  className={cn(
                     buttonVariants(),
                     key,
                     "key-primary hover:bg-primary",
-                  )}>
+                  )}
+                >
                   Open the site
-                </a>
+                </ExternalLink>
               )}
               {repositories.map(({ name, url }) => (
-                <a
+                <ExternalLink
                   key={url}
                   href={url}
                   className={cn(buttonVariants({ variant: "secondary" }), key)}
@@ -73,7 +77,7 @@ export default async function ProjectPage({
                   {repositories.length > 1 && name
                     ? `${name} code`
                     : "View the code"}
-                </a>
+                </ExternalLink>
               ))}
             </div>
           )}
