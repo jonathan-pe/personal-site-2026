@@ -91,6 +91,7 @@
   --color-screen-muted: var(--screen-muted);
   --color-led-off: var(--led-off);
   --color-key-side: var(--key-side);
+  --color-primary-side: var(--primary-side);
   --color-mark: var(--mark);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

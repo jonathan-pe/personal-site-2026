@@ -8,6 +8,7 @@ import { site } from "@/content/site";
 
 import { GitHubIcon, LinkedInIcon } from "./brand-icons";
 import { ExternalLink } from "./external-link";
+import { GadgetIcon } from "./gadget-icon";
 import { ThemeSwitch } from "./theme-switch";
 
 const contacts = [
@@ -21,8 +22,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="mx-auto flex w-full max-w-[1160px] flex-1 flex-col gap-9 px-4 pt-4 pb-28 md:px-6 md:pt-6">
       <header className="flex items-center justify-between gap-6">
-        <Link href="/" className="py-3 text-[19px] font-semibold">
-          {site.name}
+        <Link href="/" aria-label={`${site.name}, home`}>
+          <GadgetIcon className="size-11" />
         </Link>
         <nav aria-label="Main" className="flex items-center gap-4 md:gap-6">
           <Link href="/#work" className="py-3 hover:underline">
