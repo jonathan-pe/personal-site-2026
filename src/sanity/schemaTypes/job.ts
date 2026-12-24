@@ -11,6 +11,12 @@ export const job = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: "slug",
+      type: "slug",
+      options: { source: "company" },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
       name: "role",
       type: "string",
       validation: (rule) => rule.required(),
@@ -28,9 +34,35 @@ export const job = defineType({
       options: { dateFormat: "MMM YYYY" },
       validation: (rule) => rule.min(rule.valueOfField("startDate")),
     }),
-    defineField({ name: "logo", type: "image" }),
+    defineField({
+      name: "frontendShare",
+      title: "Frontend share (%)",
+      type: "number",
+      description: "The rest is shown as backend.",
+      validation: (rule) => rule.required().integer().min(0).max(100),
+    }),
+    defineField({
+      name: "summary",
+      type: "text",
+      rows: 3,
+      description: "The intro at the top of this job's page.",
+    }),
     defineField({
       name: "highlights",
+      title: "What I did",
+      type: "array",
+      description: "Put the strongest first. The home page may show only the first few.",
+      of: [defineArrayMember({ type: "text", rows: 3 })],
+    }),
+    defineField({
+      name: "challenges",
+      title: "What was hard",
+      type: "array",
+      of: [defineArrayMember({ type: "text", rows: 3 })],
+    }),
+    defineField({
+      name: "learnings",
+      title: "What I learned",
       type: "array",
       of: [defineArrayMember({ type: "text", rows: 3 })],
     }),
@@ -40,6 +72,7 @@ export const job = defineType({
       of: [defineArrayMember({ type: "string" })],
       options: { layout: "tags" },
     }),
+    defineField({ name: "seo", title: "SEO", type: "seo" }),
   ],
   orderings: [
     {
@@ -49,6 +82,6 @@ export const job = defineType({
     },
   ],
   preview: {
-    select: { title: "company", subtitle: "role", media: "logo" },
+    select: { title: "company", subtitle: "role" },
   },
 });
