@@ -83,6 +83,7 @@ export const project = defineType({
       of: [defineArrayMember({ type: "string" })],
       options: { layout: "tags" },
     }),
+    defineField({ name: "seo", title: "SEO", type: "seo" }),
   ],
   preview: {
     select: { title: "title", subtitle: "status", media: "images.0" },
