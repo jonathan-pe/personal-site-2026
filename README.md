@@ -9,6 +9,12 @@ Jobs and projects are edited in the Studio at `/studio`. Published changes show
 up on the site within about five minutes. Until something is published, the
 site shows the copy in `src/content/bundled.ts`.
 
+The chat answers from the same content, through
+[Vercel AI Gateway](https://vercel.com/docs/ai-gateway) and its free monthly
+credit. To use it locally, set `AI_GATEWAY_API_KEY`. Buying gateway credits ends
+the free monthly credit, so don't. Limits per message are in
+`src/chat/limits.ts`; the limit per visitor is a firewall rule in Vercel.
+
 Then run the development server:
 
 ```bash

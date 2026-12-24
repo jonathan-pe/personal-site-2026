@@ -2,6 +2,7 @@ import Link from "next/link";
 import { cn } from "cn";
 import { MailIcon } from "lucide-react";
 
+import { Chat } from "@/components/chat/chat";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/content/site";
 
@@ -15,9 +16,10 @@ const contacts = [
   { label: "LinkedIn", href: site.linkedin, Icon: LinkedInIcon },
 ];
 
+// The space below the footer keeps the chat button off the contact icons.
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mx-auto flex w-full max-w-[1160px] flex-1 flex-col gap-9 px-4 pt-4 pb-14 md:px-6 md:pt-6 md:pb-18">
+    <div className="mx-auto flex w-full max-w-[1160px] flex-1 flex-col gap-9 px-4 pt-4 pb-28 md:px-6 md:pt-6">
       <header className="flex items-center justify-between gap-6">
         <Link href="/" className="py-3 text-[19px] font-semibold">
           {site.name}
@@ -57,6 +59,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           })}
         </ul>
       </footer>
+      <Chat />
     </div>
   );
 }
