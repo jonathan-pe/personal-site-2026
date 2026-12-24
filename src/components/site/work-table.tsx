@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { cn } from "cn";
 
@@ -35,11 +35,25 @@ function useIsPhone() {
   );
 }
 
+/** Each row's meter starts filling this many ms after the one above it. */
+const meterStagger = 50;
+
 export function WorkTable({ jobs }: { jobs: Job[] }) {
   // Until the visitor opens or closes a row, the first job with a demo is open
   // on larger screens and everything is closed on phones.
   const [chosen, setChosen] = useState<string[] | null>(null);
   const isPhone = useIsPhone();
+
+  // Rows that a filter brings back, or a return to this page, would start the
+  // meters again. Kept on <html> so it lasts until the site is reloaded. The
+  // meters start at first paint, so they're done by then.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      document.documentElement.dataset.metersFilled = "";
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, []);
+
   const demoJob = jobs.find((job) => hasDemo(job.slug));
   const open = chosen ?? (demoJob && !isPhone ? [demoJob.slug] : []);
 
@@ -60,9 +74,17 @@ export function WorkTable({ jobs }: { jobs: Job[] }) {
         </span>
         <span>Dates</span>
       </div>
-      <Accordion value={open} onValueChange={setChosen}>
-        {jobs.map((job) => (
-          <AccordionItem key={job.slug} value={job.slug}>
+      <Accordion
+        data-reshuffle="jobs"
+        value={open}
+        onValueChange={setChosen}
+      >
+        {jobs.map((job, i) => (
+          <AccordionItem
+            key={job.slug}
+            value={job.slug}
+            data-item={`job-${job.slug}`}
+          >
             <AccordionTrigger
               className={cn(
                 columns,
@@ -75,7 +97,10 @@ export function WorkTable({ jobs }: { jobs: Job[] }) {
               </span>
               <span className="max-md:hidden">
                 {job.frontendShare !== null && (
-                  <FocusBar frontendShare={job.frontendShare} />
+                  <FocusBar
+                    frontendShare={job.frontendShare}
+                    fillDelay={i * meterStagger}
+                  />
                 )}
               </span>
               <span className="font-mono text-sm text-muted-foreground">

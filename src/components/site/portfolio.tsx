@@ -1,13 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useMemo, useState } from "react";
 
 import { filterTech } from "@/content/site";
 import type { Job, Project } from "@/content/types";
 
 import { ProjectGallery } from "./project-gallery";
 import { TechFilter } from "./tech-filter";
+import { useReshuffle } from "./use-reshuffle";
 import { WorkTable } from "./work-table";
+
+// Pressing a filter key renders twice: once for the key, once for what's shown.
+// These only take part in the second, which keeps the key press quick.
+const Work = memo(WorkTable);
+const Gallery = memo(ProjectGallery);
+
+const matching = <T extends Job | Project>(items: T[], tech: string | null) =>
+  items.filter((item) => tech === null || item.tech.includes(tech));
 
 /** The home page's work table and project gallery, sharing one filter. */
 export function Portfolio({
@@ -17,7 +26,11 @@ export function Portfolio({
   jobs: Job[];
   projects: Project[];
 }) {
+  // The key that's pressed changes at once. What's shown follows a moment
+  // later, after the items that are leaving fade out.
+  const [selected, setSelected] = useState<string | null>(null);
   const [tech, setTech] = useState<string | null>(null);
+  const { root, reshuffle } = useReshuffle();
 
   const everything = [...jobs, ...projects];
   const options = [
@@ -30,23 +43,36 @@ export function Portfolio({
       .filter((option) => option.count > 0),
   ];
 
-  const matches = (item: Job | Project) =>
-    tech === null || item.tech.includes(tech);
-  const shownJobs = jobs.filter(matches);
-  const shownProjects = projects.filter(matches);
+  const shownJobs = useMemo(() => matching(jobs, tech), [jobs, tech]);
+  const shownProjects = useMemo(
+    () => matching(projects, tech),
+    [projects, tech],
+  );
+
+  const select = (next: string | null) => {
+    setSelected(next);
+    const staying = new Set([
+      ...matching(jobs, next).map(({ slug }) => `job-${slug}`),
+      ...matching(projects, next).map(({ slug }) => `project-${slug}`),
+    ]);
+    void reshuffle(
+      () => setTech(next),
+      (id) => staying.has(id),
+    );
+  };
 
   return (
-    <>
+    <div ref={root} className="contents">
       <section className="flex flex-col gap-3">
         <h2 className="font-medium text-muted-foreground">
           Filter everything by what it was built with
         </h2>
-        <TechFilter options={options} selected={tech} onSelect={setTech} />
+        <TechFilter options={options} selected={selected} onSelect={select} />
       </section>
       <section id="work" className="flex scroll-mt-6 flex-col gap-3.5">
         <h2 className="text-[26px] font-semibold">Work</h2>
         {shownJobs.length > 0 ? (
-          <WorkTable jobs={shownJobs} />
+          <Work jobs={shownJobs} />
         ) : (
           <p className="text-[17px]">No jobs used {tech}.</p>
         )}
@@ -54,11 +80,11 @@ export function Portfolio({
       <section id="projects" className="flex scroll-mt-6 flex-col gap-4">
         <h2 className="text-[26px] font-semibold">Projects</h2>
         {shownProjects.length > 0 ? (
-          <ProjectGallery projects={shownProjects} />
+          <Gallery projects={shownProjects} />
         ) : (
           <p className="text-[17px]">No projects use {tech}.</p>
         )}
       </section>
-    </>
+    </div>
   );
 }

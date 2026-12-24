@@ -124,6 +124,65 @@
   --side: var(--primary-side) !important;
 }
 
+/* Hides a light meter's segments until it wipes away, left to right. */
+@utility meter-cover {
+  clip-path: inset(0 0 0 100%);
+  animation: meter-fill 360ms steps(20) backwards;
+  :root[data-meters-filled] & {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes meter-fill {
+  from {
+    clip-path: inset(0);
+  }
+}
+
+@utility transform-fill {
+  transform-box: fill-box;
+}
+
+/* A project's tile picture growing into its page's banner, and back. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(.art) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* The tile and banner have different shapes. Fitting the smaller one inside the
+   frame and filling the frame with the larger keeps the picture the same size in
+   both, so it doesn't look doubled halfway. */
+::view-transition-old(.art),
+::view-transition-new(.art) {
+  height: 100%;
+  border-radius: 22px;
+  overflow: clip;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+}
+::view-transition-old(.art-open),
+::view-transition-new(.art-close) {
+  object-fit: contain;
+}
+::view-transition-new(.art-open),
+::view-transition-old(.art-close) {
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

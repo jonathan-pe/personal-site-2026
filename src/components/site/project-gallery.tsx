@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { cn } from "cn";
 
@@ -8,18 +9,27 @@ import { ProjectArt } from "./project-art";
 
 export function ProjectGallery({ projects }: { projects: Project[] }) {
   return (
-    <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,250px),1fr))] gap-x-6 gap-y-7">
+    <ul
+      data-reshuffle="projects"
+      className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,250px),1fr))] gap-x-6 gap-y-7"
+    >
       {projects.map((project) => (
-        <li key={project.slug}>
+        <li key={project.slug} data-item={`project-${project.slug}`} data-tile>
           <Link
             href={`/projects/${project.slug}`}
             prefetch={true}
             className="group flex gap-4 rounded-[22px] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 max-md:items-center md:flex-col md:gap-3"
           >
-            <ProjectArt
-              project={project}
-              className="size-29 shrink-0 rounded-[22px] md:h-[170px] md:w-full"
-            />
+            <ViewTransition
+              name={`art-${project.slug}`}
+              share="art art-close"
+              default="none"
+            >
+              <ProjectArt
+                project={project}
+                className="size-29 shrink-0 rounded-[22px] md:h-[170px] md:w-full"
+              />
+            </ViewTransition>
             <span className="flex min-w-0 flex-col gap-1">
               <span className="text-[19px] font-semibold tracking-tight group-hover:underline">
                 {project.title}

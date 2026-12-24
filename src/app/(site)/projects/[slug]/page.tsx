@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -43,7 +44,17 @@ export default async function ProjectPage({
     <DetailPage
       back={{ href: "/#projects", label: "All projects" }}
       banner={
-        <ProjectArt project={project} className="h-[190px] md:h-[280px]" />
+        // Same name as the tile on the home page, which grows into this.
+        <ViewTransition
+          name={`art-${project.slug}`}
+          share="art art-open"
+          default="none"
+        >
+          <ProjectArt
+            project={{ slug: project.slug, title: project.title }}
+            className="h-[190px] md:h-[280px]"
+          />
+        </ViewTransition>
       }
       title={project.title}
       summary={project.summary}
