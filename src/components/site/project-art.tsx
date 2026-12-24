@@ -4,31 +4,34 @@ import type { Project } from "@/content/types";
 
 import { FiveOClockCity } from "./five-oclock-city";
 
-function StreakArt() {
-  const size = "size-[17px] shrink-0 @[10rem]:size-[30px] @[30rem]:size-12";
+/** Pulse's own app icon, in its own light and dark colors. */
+function PulseArt() {
   return (
-    <span className="flex justify-center gap-[3px] @[10rem]:gap-1.5 @[30rem]:gap-3">
-      {[0, 1, 2, 3].map((i) => (
-        <svg key={i} viewBox="0 0 30 30" className={size} fill="none">
-          <circle cx="15" cy="15" r="14" className="fill-primary-foreground" />
-          <path
-            d="M9 15.5l4 4 8-9"
-            className="stroke-primary"
-            strokeWidth="2.6"
-          />
-        </svg>
-      ))}
-      <svg viewBox="0 0 30 30" className={size} fill="none">
-        <circle
-          cx="15"
-          cy="15"
-          r="13"
-          className="stroke-primary-foreground"
-          strokeWidth="2"
-          strokeDasharray="4 4"
-        />
-      </svg>
-    </span>
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      className="size-18 self-center @[10rem]:size-24 @[30rem]:size-36"
+    >
+      <rect
+        width="64"
+        height="64"
+        rx="18"
+        className="fill-[#7e45f1] dark:fill-[#a989ff]"
+      />
+      <path
+        d="M6 36 H20 L26 20 L33 44 L40 30 H46"
+        className="stroke-white dark:stroke-[#090811]"
+        strokeWidth="5.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle
+        cx="46"
+        cy="30"
+        r="4.5"
+        className="fill-[#f68c36] dark:fill-[#ff9b50]"
+      />
+    </svg>
   );
 }
 
@@ -76,7 +79,7 @@ function TinySiteArt() {
 }
 
 const art: Record<string, { background: string; Art: React.ComponentType }> = {
-  pulse: { background: "bg-primary", Art: StreakArt },
+  pulse: { background: "bg-secondary", Art: PulseArt },
   "5-oclock-somewhere": { background: "bg-screen", Art: FiveOClockCity },
   kndro: { background: "bg-secondary", Art: FriendsArt },
   "personal-site-2025": { background: "bg-key-side dark:bg-accent", Art: TinySiteArt },
