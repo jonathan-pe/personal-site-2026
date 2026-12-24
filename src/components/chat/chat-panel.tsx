@@ -46,8 +46,11 @@ const transport = new DefaultChatTransport({
   }),
   fetch: async (input, init) => {
     const response = await fetch(input, init);
-    // Sent by the firewall, so the body isn't ours to read a reason from.
-    if (response.status === 429) throw new Error(tooManyQuestions);
+    // Sent by the firewall, so the body isn't ours to read a reason from. The
+    // rule can be set to answer with either status, and our own 403 is only
+    // for other sites, which never run this code.
+    if (response.status === 429 || response.status === 403)
+      throw new Error(tooManyQuestions);
     return response;
   },
 });
