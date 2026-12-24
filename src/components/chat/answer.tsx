@@ -7,10 +7,19 @@ const linkClass = "font-medium underline underline-offset-3";
 /** Turns **bold** and [links](/work/apple) into elements. */
 function inline(text: string, onNavigate: () => void) {
   return text
-    .split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^\s)]+\))/)
+    .split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^\s)]+\)|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/)
     .map((part, index) => {
       const bold = part.match(/^\*\*([^*]+)\*\*$/);
       if (bold) return <strong key={index}>{inline(bold[1], onNavigate)}</strong>;
+
+      // The model often writes the address without making it a link.
+      if (/^[\w.+-]+@[\w.-]+$/.test(part)) {
+        return (
+          <a key={index} href={`mailto:${part}`} className={linkClass}>
+            {part}
+          </a>
+        );
+      }
 
       const link = part.match(/^\[([^\]]+)\]\(([^\s)]+)\)$/);
       if (!link) return part;
