@@ -1,5 +1,6 @@
 export const site = {
   name: "Jonathan Pe",
+  url: "https://www.jonathanpe.com",
   headline: "Senior web engineer who makes complicated data easy to use.",
   description:
     "Work history and personal projects of Jonathan Pe, a senior web engineer.",

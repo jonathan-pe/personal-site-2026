@@ -1,6 +1,10 @@
+import type { Metadata } from "next";
+
 import { Portfolio } from "@/components/site/portfolio";
 import { getJobs, getProjects } from "@/content";
 import { site } from "@/content/site";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export const ensureStatic = "navigation";
 
