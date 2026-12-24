@@ -2,7 +2,14 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+Copy `.env.example` to `.env.local` and fill in the Sanity project ID. Set
+`CONTENT_SOURCE="bundled"` to work without a connection to Sanity.
+
+Jobs and projects are edited in the Studio at `/studio`. Published changes show
+up on the site within about five minutes. Until something is published, the
+site shows the copy in `src/content/bundled.ts`.
+
+Then run the development server:
 
 ```bash
 npm run dev
@@ -16,7 +23,7 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+You can start editing the page by modifying `src/app/(site)/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
