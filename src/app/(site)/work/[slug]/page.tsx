@@ -23,6 +23,7 @@ export async function generateMetadata({
   return {
     title: job.seo?.title ?? `${job.role} at ${job.company}`,
     description: job.seo?.description ?? job.summary ?? undefined,
+    alternates: { canonical: `/work/${job.slug}` },
   };
 }
 
