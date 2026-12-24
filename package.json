@@ -12,6 +12,7 @@
     "@base-ui/react": "^1.10.0",
     "@sanity/image-url": "^2.2.0",
     "@sanity/vision": "^7.1.0",
+    "@tanstack/react-virtual": "^3.15.4",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.96.0",
