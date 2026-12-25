@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { Gadget } from "@/components/site/gadget";
+import { MarkdownList, plainText } from "@/components/site/markdown";
 import { Portfolio } from "@/components/site/portfolio";
 import { getJobs, getProjects } from "@/content";
 import { site } from "@/content/site";
@@ -26,7 +27,24 @@ export default async function HomePage() {
         </div>
         <Gadget className="w-33 shrink-0 md:w-[min(23.5vw,300px)]" />
       </section>
-      <Portfolio jobs={jobs} projects={projects} />
+      <Portfolio
+        jobs={jobs}
+        highlights={Object.fromEntries(
+          jobs.map(({ slug, highlights }) => [
+            slug,
+            <MarkdownList
+              key={slug}
+              items={highlights.slice(0, 3)}
+              className="text-[17px]"
+            />,
+          ]),
+        )}
+        projects={projects.map((project) => ({
+          ...project,
+          // Each summary is inside a link, so it can't have links of its own.
+          summary: plainText(project.summary),
+        }))}
+      />
     </>
   );
 }

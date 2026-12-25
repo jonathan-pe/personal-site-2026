@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import {
+  type ReactNode,
+  useEffect,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Link from "next/link";
 import { cn } from "cn";
 
@@ -38,7 +43,14 @@ function useIsPhone() {
 /** Each row's meter starts filling this many ms after the one above it. */
 const meterStagger = 50;
 
-export function WorkTable({ jobs }: { jobs: Job[] }) {
+export function WorkTable({
+  jobs,
+  highlights,
+}: {
+  jobs: Job[];
+  /** By job slug. Rendered on the server, so the Markdown library stays there. */
+  highlights: Record<string, ReactNode>;
+}) {
   // Until the visitor opens or closes a row, the first job with a demo is open
   // on larger screens and everything is closed on phones.
   const [chosen, setChosen] = useState<string[] | null>(null);
@@ -117,11 +129,7 @@ export function WorkTable({ jobs }: { jobs: Job[] }) {
               )}
             >
               <div className="flex flex-[1_1_280px] flex-col gap-3.5">
-                <ul className="flex list-disc flex-col gap-2 pl-5 text-[17px] leading-normal">
-                  {job.highlights.slice(0, 3).map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
+                {highlights[job.slug]}
                 <p className="text-[15px] leading-normal text-muted-foreground">
                   {job.tech.join(", ")}
                 </p>

@@ -1,5 +1,7 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 
+import { markdownHint } from "./markdown-hint";
+
 export const job = defineType({
   name: "job",
   title: "Job",
@@ -45,25 +47,27 @@ export const job = defineType({
       name: "summary",
       type: "text",
       rows: 3,
-      description: "The intro at the top of this job's page.",
+      description: `The intro at the top of this job's page. ${markdownHint}`,
     }),
     defineField({
       name: "highlights",
       title: "What I did",
       type: "array",
-      description: "Put the strongest first. The home page may show only the first few.",
+      description: `Put the strongest first. The home page may show only the first few. ${markdownHint}`,
       of: [defineArrayMember({ type: "text", rows: 3 })],
     }),
     defineField({
       name: "challenges",
       title: "What was hard",
       type: "array",
+      description: markdownHint,
       of: [defineArrayMember({ type: "text", rows: 3 })],
     }),
     defineField({
       name: "learnings",
       title: "What I learned",
       type: "array",
+      description: markdownHint,
       of: [defineArrayMember({ type: "text", rows: 3 })],
     }),
     defineField({
