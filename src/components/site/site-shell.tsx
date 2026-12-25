@@ -9,6 +9,7 @@ import { site } from "@/content/site";
 import { GitHubIcon, LinkedInIcon } from "./brand-icons";
 import { ExternalLink } from "./external-link";
 import { GadgetIcon } from "./gadget-icon";
+import { SiteNav } from "./site-nav";
 import { ThemeSwitch } from "./theme-switch";
 
 const contacts = [
@@ -26,12 +27,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <GadgetIcon className="size-11" />
         </Link>
         <nav aria-label="Main" className="flex items-center gap-4 md:gap-6">
-          <Link href="/#work" className="py-3 hover:underline">
-            Work
-          </Link>
-          <Link href="/#projects" className="py-3 hover:underline">
-            Projects
-          </Link>
+          <SiteNav />
           <ThemeSwitch />
         </nav>
       </header>

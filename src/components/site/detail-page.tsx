@@ -1,5 +1,4 @@
-import Link from "next/link";
-
+import { ArrowLink } from "@/components/site/arrow-link";
 import { InlineMarkdown, MarkdownList } from "@/components/site/markdown";
 
 /** The layout shared by each job's page and each project's page. */
@@ -21,12 +20,9 @@ export function DetailPage({
   return (
     <>
       <div className="flex flex-col gap-5">
-        <Link
-          href={back.href}
-          className="self-start py-2.5 underline underline-offset-3"
-        >
+        <ArrowLink href={back.href} direction="back">
           {back.label}
-        </Link>
+        </ArrowLink>
         {banner}
         <h1 className="mt-3 text-[clamp(40px,5.6vw,68px)] leading-[1.04] font-medium tracking-[-0.045em] text-balance">
           {title}

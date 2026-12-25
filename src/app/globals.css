@@ -35,6 +35,7 @@
   --screen-foreground: #eef2f0;
   --screen-muted: #a8b0ac;
   --led-off: #3a423e;
+  --nav-light-off: #b2b9b6; /* header link lights, which sit on the page and not a screen */
   --key-side: #b2b9b6; /* lower edge of a raised key */
   --primary-side: #1d8147; /* lower edge of a green key */
   --mark: #1f894b; /* small green marks on light surfaces */
@@ -62,6 +63,7 @@
   --ring: #eef2f0;
 
   --screen: #0a0d0c;
+  --nav-light-off: #3a423e;
   --key-side: #0b0e0d;
   --mark: #2fd072;
 }
@@ -90,6 +92,7 @@
   --color-screen-foreground: var(--screen-foreground);
   --color-screen-muted: var(--screen-muted);
   --color-led-off: var(--led-off);
+  --color-nav-light-off: var(--nav-light-off);
   --color-key-side: var(--key-side);
   --color-primary-side: var(--primary-side);
   --color-mark: var(--mark);

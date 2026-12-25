@@ -6,7 +6,6 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import Link from "next/link";
 import { cn } from "cn";
 
 import {
@@ -18,6 +17,7 @@ import {
 import { jobDates } from "@/content/format";
 import type { Job } from "@/content/types";
 
+import { ArrowLink } from "./arrow-link";
 import { FocusBar } from "./focus-bar";
 import { hasDemo, JobDemo } from "./job-demo";
 
@@ -133,14 +133,10 @@ export function WorkTable({
                 <p className="text-[15px] leading-normal text-muted-foreground">
                   {job.tech.join(", ")}
                 </p>
-                <Link
-                  href={`/work/${job.slug}`}
-                  prefetch={true}
-                  className="self-start py-2.5 text-base"
-                >
+                <ArrowLink href={`/work/${job.slug}`} prefetch={true}>
                   More about this role
                   <span className="sr-only"> at {job.company}</span>
-                </Link>
+                </ArrowLink>
               </div>
               {hasDemo(job.slug) && (
                 <div className="min-w-0 flex-[1_1_280px]">
