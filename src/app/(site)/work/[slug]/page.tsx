@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { DetailPage, Fact, ListSection } from "@/components/site/detail-page";
 import { FocusBar } from "@/components/site/focus-bar";
 import { hasDemo, JobDemo } from "@/components/site/job-demo";
+import { plainText } from "@/components/site/markdown";
 import { getJob, getJobs } from "@/content";
 import { focusLabel, jobDates } from "@/content/format";
 
@@ -22,7 +23,9 @@ export async function generateMetadata({
   if (!job) return {};
   return {
     title: job.seo?.title ?? `${job.role} at ${job.company}`,
-    description: job.seo?.description ?? job.summary ?? undefined,
+    description:
+      job.seo?.description ??
+      (job.summary ? plainText(job.summary) : undefined),
     alternates: { canonical: `/work/${job.slug}` },
   };
 }

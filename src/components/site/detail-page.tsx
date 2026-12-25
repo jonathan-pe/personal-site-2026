@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { BoldText } from "@/components/site/bold-text";
+import { InlineMarkdown, MarkdownList } from "@/components/site/markdown";
 
 /** The layout shared by each job's page and each project's page. */
 export function DetailPage({
@@ -32,7 +32,9 @@ export function DetailPage({
           {title}
         </h1>
         {summary && (
-          <p className="max-w-[680px] text-[21px] leading-normal">{summary}</p>
+          <p className="max-w-[680px] text-[21px] leading-normal">
+            <InlineMarkdown>{summary}</InlineMarkdown>
+          </p>
         )}
       </div>
       <div className="flex flex-col gap-10 md:flex-row-reverse md:items-start md:gap-12 lg:gap-16">
@@ -77,13 +79,7 @@ export function ListSection({
   return (
     <section className="flex flex-col gap-3">
       <h2 className="text-2xl font-semibold">{title}</h2>
-      <ul className="flex list-disc flex-col gap-2 pl-5 text-lg leading-normal">
-        {items.map((item) => (
-          <li key={item}>
-            <BoldText>{item}</BoldText>
-          </li>
-        ))}
-      </ul>
+      <MarkdownList items={items} className="text-lg" />
     </section>
   );
 }

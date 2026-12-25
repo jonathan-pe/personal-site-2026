@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useMemo, useState } from "react";
+import { memo, type ReactNode, useMemo, useState } from "react";
 
 import { filterTech } from "@/content/site";
 import type { Job, Project } from "@/content/types";
@@ -21,9 +21,11 @@ const matching = <T extends Job | Project>(items: T[], tech: string | null) =>
 /** The home page's work table and project gallery, sharing one filter. */
 export function Portfolio({
   jobs,
+  highlights,
   projects,
 }: {
   jobs: Job[];
+  highlights: Record<string, ReactNode>;
   projects: Project[];
 }) {
   // The key that's pressed changes at once. What's shown follows a moment
@@ -72,7 +74,7 @@ export function Portfolio({
       <section id="work" className="flex scroll-mt-6 flex-col gap-3.5">
         <h2 className="text-[26px] font-semibold">Work</h2>
         {shownJobs.length > 0 ? (
-          <Work jobs={shownJobs} />
+          <Work jobs={shownJobs} highlights={highlights} />
         ) : (
           <p className="text-[17px]">No jobs used {tech}.</p>
         )}

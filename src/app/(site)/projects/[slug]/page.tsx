@@ -6,6 +6,7 @@ import { cn } from "cn";
 
 import { DetailPage, Fact, ListSection } from "@/components/site/detail-page";
 import { ExternalLink } from "@/components/site/external-link";
+import { plainText } from "@/components/site/markdown";
 import { ProjectArt } from "@/components/site/project-art";
 import { buttonVariants } from "@/components/ui/button";
 import { getProject, getProjects } from "@/content";
@@ -26,7 +27,7 @@ export async function generateMetadata({
   if (!project) return {};
   return {
     title: project.seo?.title ?? project.title,
-    description: project.seo?.description ?? project.summary,
+    description: project.seo?.description ?? plainText(project.summary),
     alternates: { canonical: `/projects/${project.slug}` },
   };
 }
