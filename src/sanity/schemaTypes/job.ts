@@ -51,19 +51,22 @@ export const job = defineType({
       name: "highlights",
       title: "What I did",
       type: "array",
-      description: "Put the strongest first. The home page may show only the first few.",
+      description:
+        "Put the strongest first. The home page may show only the first few. Put ** around words to make them bold, like **this**.",
       of: [defineArrayMember({ type: "text", rows: 3 })],
     }),
     defineField({
       name: "challenges",
       title: "What was hard",
       type: "array",
+      description: "Put ** around words to make them bold, like **this**.",
       of: [defineArrayMember({ type: "text", rows: 3 })],
     }),
     defineField({
       name: "learnings",
       title: "What I learned",
       type: "array",
+      description: "Put ** around words to make them bold, like **this**.",
       of: [defineArrayMember({ type: "text", rows: 3 })],
     }),
     defineField({

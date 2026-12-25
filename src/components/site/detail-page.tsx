@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { BoldText } from "@/components/site/bold-text";
+
 /** The layout shared by each job's page and each project's page. */
 export function DetailPage({
   back,
@@ -77,7 +79,9 @@ export function ListSection({
       <h2 className="text-2xl font-semibold">{title}</h2>
       <ul className="flex list-disc flex-col gap-2 pl-5 text-lg leading-normal">
         {items.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item}>
+            <BoldText>{item}</BoldText>
+          </li>
         ))}
       </ul>
     </section>

@@ -13,6 +13,7 @@ import {
 import { jobDates } from "@/content/format";
 import type { Job } from "@/content/types";
 
+import { BoldText } from "./bold-text";
 import { FocusBar } from "./focus-bar";
 import { hasDemo, JobDemo } from "./job-demo";
 
@@ -119,7 +120,9 @@ export function WorkTable({ jobs }: { jobs: Job[] }) {
               <div className="flex flex-[1_1_280px] flex-col gap-3.5">
                 <ul className="flex list-disc flex-col gap-2 pl-5 text-[17px] leading-normal">
                   {job.highlights.slice(0, 3).map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
+                    <li key={highlight}>
+                      <BoldText>{highlight}</BoldText>
+                    </li>
                   ))}
                 </ul>
                 <p className="text-[15px] leading-normal text-muted-foreground">
