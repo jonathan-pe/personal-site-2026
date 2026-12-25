@@ -6,6 +6,7 @@ import { filterTech } from "@/content/site";
 import type { JobRow, ProjectTile } from "@/content/types";
 
 import { ProjectGallery } from "./project-gallery";
+import { jobItem, projectItem } from "./reshuffle-items";
 import { TechFilter } from "./tech-filter";
 import { useReshuffle } from "./use-reshuffle";
 import { WorkTable } from "./work-table";
@@ -40,7 +41,7 @@ export function Portfolio({
     ...filterTech
       .map((name) => ({
         tech: name,
-        count: everything.filter((item) => item.tech.includes(name)).length,
+        count: matching(everything, name).length,
       }))
       .filter((option) => option.count > 0),
   ];
@@ -54,13 +55,10 @@ export function Portfolio({
   const select = (next: string | null) => {
     setSelected(next);
     const staying = new Set([
-      ...matching(jobs, next).map(({ slug }) => `job-${slug}`),
-      ...matching(projects, next).map(({ slug }) => `project-${slug}`),
+      ...matching(jobs, next).map(jobItem),
+      ...matching(projects, next).map(projectItem),
     ]);
-    void reshuffle(
-      () => setTech(next),
-      (id) => staying.has(id),
-    );
+    void reshuffle(() => setTech(next), staying);
   };
 
   return (

@@ -68,7 +68,8 @@ export function LogViewer({ size = "sm" }: { size?: "sm" | "lg" }) {
           Try it: scroll a 100,000-line log
         </span>
         <Button
-          className="key key-primary mb-1.5 h-11 border-0 px-4 text-[15px] hover:bg-primary"
+          variant="key-primary"
+          className="mb-1.5 h-11 px-4 text-[15px]"
           aria-disabled={status === "loading"}
           onClick={handleClick}
         >

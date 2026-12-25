@@ -1,6 +1,8 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 
-import { markdownHint } from "./markdown-hint";
+import { statusLabels } from "../../content/format";
+
+import { markdownHint, markdownList, sharedFields } from "./fields";
 
 export const project = defineType({
   name: "project",
@@ -29,12 +31,10 @@ export const project = defineType({
       name: "status",
       type: "string",
       options: {
-        list: [
-          { title: "Live", value: "live" },
-          { title: "In development", value: "in-development" },
-          { title: "Archived", value: "archived" },
-          { title: "Concept", value: "concept" },
-        ],
+        list: Object.entries(statusLabels).map(([value, title]) => ({
+          title,
+          value,
+        })),
       },
     }),
     defineField({ name: "featured", type: "boolean", initialValue: false }),
@@ -75,34 +75,8 @@ export const project = defineType({
         }),
       ],
     }),
-    defineField({
-      name: "features",
-      title: "What it does",
-      type: "array",
-      description: markdownHint,
-      of: [defineArrayMember({ type: "text", rows: 3 })],
-    }),
-    defineField({
-      name: "challenges",
-      title: "What was hard",
-      type: "array",
-      description: markdownHint,
-      of: [defineArrayMember({ type: "text", rows: 3 })],
-    }),
-    defineField({
-      name: "learnings",
-      title: "What I learned",
-      type: "array",
-      description: markdownHint,
-      of: [defineArrayMember({ type: "text", rows: 3 })],
-    }),
-    defineField({
-      name: "tech",
-      type: "array",
-      of: [defineArrayMember({ type: "string" })],
-      options: { layout: "tags" },
-    }),
-    defineField({ name: "seo", title: "SEO", type: "seo" }),
+    markdownList("features", "What it does"),
+    ...sharedFields,
   ],
   preview: {
     select: { title: "title", subtitle: "status", media: "images.0" },

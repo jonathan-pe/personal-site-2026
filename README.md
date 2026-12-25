@@ -1,49 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# personal-site-2026
 
-## Getting Started
+Jonathan Pe's portfolio, at [www.jonathanpe.com](https://www.jonathanpe.com).
+Next.js, Tailwind CSS and shadcn, with content from Sanity, on Vercel.
+
+## Getting started
 
 Copy `.env.example` to `.env.local` and fill in the Sanity project ID. Set
 `CONTENT_SOURCE="bundled"` to work without a connection to Sanity.
 
+```bash
+pnpm install
+pnpm dev
+```
+
+Then open [http://localhost:3000](http://localhost:3000). Merging to `main`
+deploys the site.
+
+## Content
+
 Jobs and projects are edited in the Studio at `/studio`. Published changes show
 up on the site within about five minutes. Until something is published, the
 site shows the copy in `src/content/bundled.ts`.
+
+Job demos (`src/components/site/job-demo.tsx`) and project pictures
+(`src/components/site/project-art.tsx`) are matched by slug, so changing a slug
+in the Studio drops them until the code is updated too.
+
+## Chat
 
 The chat answers from the same content, through
 [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) and its free monthly
 credit. To use it locally, set `AI_GATEWAY_API_KEY`. Buying gateway credits ends
 the free monthly credit, so don't. Limits per message are in
 `src/chat/limits.ts`; the limit per visitor is a firewall rule in Vercel.
-
-Then run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `src/app/(site)/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

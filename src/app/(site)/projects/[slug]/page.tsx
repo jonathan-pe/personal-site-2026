@@ -12,6 +12,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { getProject, getProjects } from "@/content";
 import { statusLabel } from "@/content/format";
 import { pageMetadata } from "@/content/metadata";
+import { projectPath } from "@/content/paths";
 
 export const ensureStatic = "navigation";
 // Waits for the slug before showing anything, so unknown projects return a 404.
@@ -27,7 +28,7 @@ export async function generateMetadata({
   const project = await getProject((await params).slug);
   if (!project) return {};
   return pageMetadata({
-    path: `/projects/${project.slug}`,
+    path: projectPath(project.slug),
     title: project.title,
     description: plainText(project.summary),
     seo: project.seo,
@@ -41,7 +42,7 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   const { liveUrl, repositories, images } = project;
-  const key = "key h-12 border-0 px-5 text-base";
+  const keySize = "h-12 px-5 text-base";
 
   return (
     <DetailPage
@@ -74,11 +75,7 @@ export default async function ProjectPage({
               {liveUrl && (
                 <ExternalLink
                   href={liveUrl}
-                  className={cn(
-                    buttonVariants(),
-                    key,
-                    "key-primary hover:bg-primary",
-                  )}
+                  className={cn(buttonVariants({ variant: "key-primary" }), keySize)}
                 >
                   Open the site
                 </ExternalLink>
@@ -87,7 +84,7 @@ export default async function ProjectPage({
                 <ExternalLink
                   key={url}
                   href={url}
-                  className={cn(buttonVariants({ variant: "secondary" }), key)}
+                  className={cn(buttonVariants({ variant: "key" }), keySize)}
                 >
                   {repositories.length > 1 && name
                     ? `${name} code`

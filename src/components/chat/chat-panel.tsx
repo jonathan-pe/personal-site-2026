@@ -7,7 +7,8 @@ import { cn } from "cn";
 import { ArrowUpIcon, SquareIcon, XIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { maxAnswerLength, maxMessages, maxQuestionLength } from "@/chat/limits";
+import { maxLength, maxMessages, maxQuestionLength } from "@/chat/limits";
+import { textLink } from "@/components/site/external-link";
 import { GadgetIcon } from "@/components/site/gadget-icon";
 import { Button } from "@/components/ui/button";
 import { site } from "@/content/site";
@@ -37,10 +38,7 @@ const transport = new DefaultChatTransport({
       messages: messages
         .map((message) => ({
           role: message.role,
-          content: messageText(message).slice(
-            0,
-            message.role === "user" ? maxQuestionLength : maxAnswerLength,
-          ),
+          content: messageText(message).slice(0, maxLength(message.role)),
         }))
         // An answer that failed or was stopped early can be empty.
         .filter(({ content }) => content.trim())
@@ -59,7 +57,11 @@ const transport = new DefaultChatTransport({
 });
 
 export function ChatPanel({ onNavigate }: { onNavigate: () => void }) {
-  const { messages, sendMessage, status, stop, error } = useChat({ transport });
+  const { messages, sendMessage, status, stop, error } = useChat({
+    transport,
+    // Answers arrive in many small pieces. Drawing them all is wasted work.
+    throttle: 50,
+  });
   const [question, setQuestion] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const calmFocus = useCalmFocus(inputRef);
@@ -69,9 +71,11 @@ export function ChatPanel({ onNavigate }: { onNavigate: () => void }) {
   const last = messages.at(-1);
   const waiting = busy && !(last?.role === "assistant" && messageText(last));
 
+  const focusInput = () => inputRef.current?.focus({ preventScroll: true });
+
   useEffect(() => {
     // Not on phones, where it would open the keyboard over the suggestions.
-    if (!isPhone()) inputRef.current?.focus({ preventScroll: true });
+    if (!isPhone()) focusInput();
   }, []);
 
   // Scrolls only this box. scrollIntoView would move the page behind it too.
@@ -126,11 +130,11 @@ export function ChatPanel({ onNavigate }: { onNavigate: () => void }) {
             {suggestions.map((suggestion) => (
               <li key={suggestion}>
                 <Button
-                  variant="secondary"
-                  className="key h-auto min-h-11 border-0 px-4 py-2 text-left text-base whitespace-normal"
+                  variant="key"
+                  className="h-auto min-h-11 px-4 py-2 text-left text-base whitespace-normal"
                   onClick={() => {
                     ask(suggestion);
-                    if (!isPhone()) inputRef.current?.focus({ preventScroll: true });
+                    if (!isPhone()) focusInput();
                   }}
                 >
                   {suggestion}
@@ -167,7 +171,7 @@ export function ChatPanel({ onNavigate }: { onNavigate: () => void }) {
                   : "The chat can't answer right now. Try again later, or "}
                 <a
                   href={`mailto:${site.email}`}
-                  className="font-medium underline underline-offset-3"
+                  className={textLink}
                 >
                   send me an email
                 </a>
@@ -183,7 +187,7 @@ export function ChatPanel({ onNavigate }: { onNavigate: () => void }) {
         onSubmit={(event) => {
           event.preventDefault();
           ask(question);
-          inputRef.current?.focus({ preventScroll: true });
+          focusInput();
         }}
       >
         <textarea
@@ -211,8 +215,8 @@ export function ChatPanel({ onNavigate }: { onNavigate: () => void }) {
         {busy ? (
           <Button
             type="button"
-            variant="secondary"
-            className="key mb-1.5 size-11 border-0"
+            variant="key"
+            className="mb-1.5 size-11"
             aria-label="Stop answering"
             onClick={() => stop()}
           >
@@ -221,7 +225,8 @@ export function ChatPanel({ onNavigate }: { onNavigate: () => void }) {
         ) : (
           <Button
             type="submit"
-            className="key key-primary mb-1.5 size-11 border-0"
+            variant="key-primary"
+            className="mb-1.5 size-11"
             aria-label="Send"
           >
             <ArrowUpIcon className="size-5" aria-hidden="true" />

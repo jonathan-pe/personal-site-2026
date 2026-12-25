@@ -1,6 +1,6 @@
-import { defineArrayMember, defineField, defineType } from "sanity";
+import { defineField, defineType } from "sanity";
 
-import { markdownHint } from "./markdown-hint";
+import { markdownHint, markdownList, sharedFields } from "./fields";
 
 export const job = defineType({
   name: "job",
@@ -49,34 +49,12 @@ export const job = defineType({
       rows: 3,
       description: `The intro at the top of this job's page. ${markdownHint}`,
     }),
-    defineField({
-      name: "highlights",
-      title: "What I did",
-      type: "array",
-      description: `Put the strongest first. The home page may show only the first few. ${markdownHint}`,
-      of: [defineArrayMember({ type: "text", rows: 3 })],
-    }),
-    defineField({
-      name: "challenges",
-      title: "What was hard",
-      type: "array",
-      description: markdownHint,
-      of: [defineArrayMember({ type: "text", rows: 3 })],
-    }),
-    defineField({
-      name: "learnings",
-      title: "What I learned",
-      type: "array",
-      description: markdownHint,
-      of: [defineArrayMember({ type: "text", rows: 3 })],
-    }),
-    defineField({
-      name: "tech",
-      type: "array",
-      of: [defineArrayMember({ type: "string" })],
-      options: { layout: "tags" },
-    }),
-    defineField({ name: "seo", title: "SEO", type: "seo" }),
+    markdownList(
+      "highlights",
+      "What I did",
+      "Put the strongest first. The home page may show only the first few.",
+    ),
+    ...sharedFields,
   ],
   orderings: [
     {

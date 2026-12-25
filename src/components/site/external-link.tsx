@@ -1,3 +1,6 @@
+/** For links inside text. */
+export const textLink = "font-medium underline underline-offset-3";
+
 /** A link to another site. Opens in a new tab so visitors keep this one. */
 export function ExternalLink({
   children,

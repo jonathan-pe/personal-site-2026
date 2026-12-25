@@ -1,6 +1,8 @@
 import { LogViewer } from "./log-viewer";
 
-const demos: Record<string, typeof LogViewer> = {
+type Demo = React.ComponentType<{ size?: "sm" | "lg" }>;
+
+const demos: Record<string, Demo> = {
   apple: LogViewer,
 };
 
@@ -9,7 +11,9 @@ export function hasDemo(slug: string) {
   return Object.hasOwn(demos, slug);
 }
 
+/** Leaves itself out for jobs without a demo. */
 export function JobDemo({ slug, size }: { slug: string; size?: "sm" | "lg" }) {
-  const Demo = hasDemo(slug) ? demos[slug] : null;
-  return Demo && <Demo size={size} />;
+  if (!hasDemo(slug)) return null;
+  const Demo = demos[slug];
+  return <Demo size={size} />;
 }

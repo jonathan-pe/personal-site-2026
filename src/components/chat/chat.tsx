@@ -2,7 +2,7 @@
 
 import { Dialog } from "@base-ui/react/dialog";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { isPhone } from "@/lib/screen";
@@ -55,6 +55,11 @@ export function Chat() {
     return () => window.removeEventListener("scroll", stay);
   }, [open]);
 
+  // On phones the chat covers the page that a link in it opens.
+  const closeOnPhone = useCallback(() => {
+    if (isPhone()) setOpen(false);
+  }, []);
+
   return (
     // Not modal, so visitors can follow a link in an answer and keep chatting.
     <Dialog.Root
@@ -68,7 +73,10 @@ export function Chat() {
     >
       <Dialog.Trigger
         render={
-          <Button className="key key-primary fixed right-4 bottom-6 z-40 size-14 gap-2.5 rounded-[14px] border-0 p-0 text-base font-semibold md:right-6 md:h-12 md:w-auto md:rounded-lg md:pr-5 md:pl-2.5" />
+          <Button
+            variant="key-primary"
+            className="fixed right-4 bottom-6 z-40 size-14 gap-2.5 rounded-[14px] p-0 text-base font-semibold md:right-6 md:h-12 md:w-auto md:rounded-lg md:pr-5 md:pl-2.5"
+          />
         }
       >
         <ChatButtonFace />
@@ -88,12 +96,7 @@ export function Chat() {
           data-chat=""
           className="fixed inset-x-0 top-(--visible-top,0px) z-50 flex h-(--visible-height,100dvh) flex-col overflow-hidden bg-card text-card-foreground outline-none data-closed:hidden md:inset-auto md:right-6 md:bottom-24 md:h-[min(560px,calc(100dvh-7.5rem))] md:w-[400px] md:rounded-[28px] md:border md:shadow-xl"
         >
-          <ChatPanel
-            onNavigate={() => {
-              // On phones the chat covers the page that the link opens.
-              if (isPhone()) setOpen(false);
-            }}
-          />
+          <ChatPanel onNavigate={closeOnPhone} />
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>

@@ -15,12 +15,14 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { jobDates } from "@/content/format";
+import { jobPath } from "@/content/paths";
 import type { JobRow } from "@/content/types";
 import { isPhone, phoneQuery } from "@/lib/screen";
 
 import { ArrowLink } from "./arrow-link";
 import { FocusBar } from "./focus-bar";
 import { hasDemo, JobDemo } from "./job-demo";
+import { jobItem } from "./reshuffle-items";
 
 const columns =
   "grid gap-x-6 gap-y-1.5 px-4 md:gap-x-4 md:grid-cols-[120px_minmax(0,1fr)_132px_170px_16px] md:px-7 lg:gap-x-6 lg:grid-cols-[170px_minmax(0,1fr)_200px_196px_16px]";
@@ -94,7 +96,7 @@ export function WorkTable({
           <AccordionItem
             key={job.slug}
             value={job.slug}
-            data-item={`job-${job.slug}`}
+            data-item={jobItem(job)}
           >
             <AccordionTrigger
               className={cn(
@@ -132,7 +134,7 @@ export function WorkTable({
                 <p className="text-[15px] leading-normal text-muted-foreground">
                   {job.tech.join(", ")}
                 </p>
-                <ArrowLink href={`/work/${job.slug}`} prefetch={true}>
+                <ArrowLink href={jobPath(job.slug)} prefetch={true}>
                   More about this role
                   <span className="sr-only"> at {job.company}</span>
                 </ArrowLink>

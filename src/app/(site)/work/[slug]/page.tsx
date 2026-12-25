@@ -3,11 +3,12 @@ import { notFound } from "next/navigation";
 
 import { DetailPage, Fact, ListSection } from "@/components/site/detail-page";
 import { FocusBar } from "@/components/site/focus-bar";
-import { hasDemo, JobDemo } from "@/components/site/job-demo";
+import { JobDemo } from "@/components/site/job-demo";
 import { plainText } from "@/components/site/markdown";
 import { getJob, getJobs } from "@/content";
 import { focusLabel, jobDates } from "@/content/format";
 import { pageMetadata } from "@/content/metadata";
+import { jobPath } from "@/content/paths";
 
 export const ensureStatic = "navigation";
 // Waits for the slug before showing anything, so unknown jobs return a 404.
@@ -23,7 +24,7 @@ export async function generateMetadata({
   const job = await getJob((await params).slug);
   if (!job) return {};
   return pageMetadata({
-    path: `/work/${job.slug}`,
+    path: jobPath(job.slug),
     title: `${job.role} at ${job.company}`,
     description: job.summary ? plainText(job.summary) : undefined,
     seo: job.seo,
@@ -37,7 +38,7 @@ export default async function JobPage({ params }: PageProps<"/work/[slug]">) {
   return (
     <DetailPage
       back={{ href: "/#work", label: "All work" }}
-      banner={hasDemo(job.slug) && <JobDemo slug={job.slug} size="lg" />}
+      banner={<JobDemo slug={job.slug} size="lg" />}
       title={job.company}
       summary={job.summary}
       facts={

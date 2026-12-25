@@ -4,6 +4,13 @@ import { useEffect, useRef } from "react";
 
 import { prefersCalm } from "@/lib/motion";
 
+import {
+  GadgetControls,
+  gadgetLight,
+  GadgetScreen,
+  smilePath,
+} from "./gadget-parts";
+
 /**
  * The little gadget in the hero. Its eyes follow the pointer, it blinks, it
  * smiles when pressed, and it looks sleepy in the dark theme.
@@ -103,10 +110,9 @@ export function Gadget({ className }: { className?: string }) {
       <span className="absolute inset-x-0 top-0 h-[93.75%] transition-transform duration-70 group-hover:translate-y-[0.7%] group-active:translate-y-[5%] motion-reduce:transition-none">
         <svg viewBox="0 0 64 60" aria-hidden="true" className="absolute inset-0 size-full">
           <rect width="64" height="60" rx="16" className="fill-primary" />
-          <rect x="8" y="8" width="48" height="36" rx="10" fill="#131816" />
-          <circle cx="14" cy="52" r="3" className="fill-primary-side" />
+          <GadgetScreen />
+          <GadgetControls />
           <circle cx="23" cy="52" r="3" className="fill-primary-side" />
-          <rect x="38" y="50" width="16" height="4" rx="2" className="fill-primary-side" />
         </svg>
         {/* 24 by 18 of the 64 by 60 drawing, starting at 20, 16 */}
         <span
@@ -118,18 +124,19 @@ export function Gadget({ className }: { className?: string }) {
             className="absolute inset-0 group-data-happy:invisible"
           >
             <span className="flex size-full justify-between transition-transform duration-240 motion-reduce:transition-none dark:scale-y-40">
-              <span className="h-full w-1/3 rounded-full bg-[#eef2f0]" />
-              <span className="h-full w-1/3 rounded-full bg-[#eef2f0]" />
+              <span className="h-full w-1/3 rounded-full" style={{ background: gadgetLight }} />
+              <span className="h-full w-1/3 rounded-full" style={{ background: gadgetLight }} />
             </span>
           </span>
           <svg
             viewBox="20 16 24 18"
             fill="none"
+            stroke={gadgetLight}
             aria-hidden="true"
-            className="invisible absolute inset-0 size-full overflow-visible stroke-[#eef2f0] stroke-3 group-data-happy:visible"
+            className="invisible absolute inset-0 size-full overflow-visible stroke-3 group-data-happy:visible"
             strokeLinecap="round"
           >
-            <path d="M18.5 25a5.5 5.5 0 0 1 11 0M34.5 25a5.5 5.5 0 0 1 11 0M27.5 32a5 5 0 0 0 9 0" />
+            <path d={smilePath} />
           </svg>
         </span>
       </span>
