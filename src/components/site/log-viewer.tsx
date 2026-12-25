@@ -1,18 +1,21 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { useVirtualizer } from "@tanstack/react-virtual";
 import { cn } from "cn";
 
 import { Button } from "@/components/ui/button";
 
+import type { LogLines } from "./log-lines";
+
 const logFile = "/sample-log.txt";
-const lineHeight = 24;
 
 /**
  * Loads a whole log file as text, splits it into lines and puts only the lines
  * in view in the page, like the log views built at Apple. The file is made up,
  * by scripts/generate-sample-log.mjs.
+ *
+ * The part that draws the lines loads along with the log, because its library
+ * would otherwise be on every job's page and most visitors don't open the log.
  */
 export function LogViewer({ size = "sm" }: { size?: "sm" | "lg" }) {
   const scroller = useRef<HTMLDivElement>(null);
@@ -21,24 +24,20 @@ export function LogViewer({ size = "sm" }: { size?: "sm" | "lg" }) {
     "closed",
   );
 
-  // The rule warns that React Compiler skips this component, which is fine here:
-  // nothing from the virtualizer is passed to a memoized component.
-  // eslint-disable-next-line react-hooks/incompatible-library
-  const virtualizer = useVirtualizer({
-    count: lines.length,
-    getScrollElement: () => scroller.current,
-    estimateSize: () => lineHeight,
-    overscan: 4,
-  });
-  const rows = virtualizer.getVirtualItems();
-  const pastHalf = (virtualizer.range?.startIndex ?? 0) > lines.length / 2;
+  const [Lines, setLinesComponent] = useState<typeof LogLines | null>(null);
+  const [rendered, setRendered] = useState(0);
+  const [pastHalf, setPastHalf] = useState(false);
 
   async function openLog() {
     setStatus("loading");
     try {
-      const response = await fetch(logFile);
+      const [response, module] = await Promise.all([
+        fetch(logFile),
+        import("./log-lines"),
+      ]);
       if (!response.ok) throw new Error(`Log request: ${response.status}`);
       const text = await response.text();
+      setLinesComponent(() => module.LogLines);
       setLines(text.trimEnd().split("\n"));
       setStatus("open");
     } catch {
@@ -48,7 +47,8 @@ export function LogViewer({ size = "sm" }: { size?: "sm" | "lg" }) {
 
   function handleClick() {
     if (status === "open") {
-      virtualizer.scrollToIndex(pastHalf ? 0 : lines.length - 1);
+      const box = scroller.current!;
+      box.scrollTop = pastHalf ? 0 : box.scrollHeight;
     } else if (status !== "loading") {
       openLog();
     }
@@ -81,6 +81,9 @@ export function LogViewer({ size = "sm" }: { size?: "sm" | "lg" }) {
         role="region"
         aria-label="Sample log"
         tabIndex={0}
+        onScroll={({ currentTarget: box }) =>
+          setPastHalf(box.scrollTop > box.scrollHeight / 2)
+        }
         className={cn(
           "overflow-auto rounded-lg bg-screen-foreground/5 font-mono text-sm leading-6 outline-none focus-visible:ring-3 focus-visible:ring-primary",
           size === "lg" ? "h-66" : "h-42",
@@ -96,26 +99,12 @@ export function LogViewer({ size = "sm" }: { size?: "sm" | "lg" }) {
               : "One text file, about 4 MB"}
           </p>
         )}
-        <div
-          className="relative"
-          style={{ height: virtualizer.getTotalSize() }}
-        >
-          {rows.map((row) => (
-            <div
-              key={row.key}
-              className="absolute top-0 left-0 h-6 px-3 whitespace-pre"
-              style={{ transform: `translateY(${row.start}px)` }}
-            >
-              <span className="text-screen-muted">
-                {String(row.index + 1).padStart(6, "0")}
-              </span>
-              {`  ${lines[row.index]}`}
-            </div>
-          ))}
-        </div>
+        {Lines && (
+          <Lines lines={lines} scroller={scroller} onRendered={setRendered} />
+        )}
       </div>
       <p className="font-mono text-sm text-screen-muted">
-        {rows.length} of 100,000 lines rendered
+        {rendered} of 100,000 lines rendered
       </p>
     </div>
   );

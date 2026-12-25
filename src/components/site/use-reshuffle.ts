@@ -3,6 +3,9 @@ import { flushSync } from "react-dom";
 
 import { animate, crisp, prefersCalm } from "@/lib/motion";
 
+const nextPaint = () =>
+  new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve)));
+
 /**
  * Slides list items to their new places when a filter changes which are shown.
  * Lists are marked with data-reshuffle, and their items with data-item.
@@ -77,9 +80,12 @@ export function useReshuffle() {
         .filter((item) => !staying.has(item.dataset.item!));
       if (leaving.length > 0) {
         await play(leaving, { opacity: 0 }, { duration: 0.09, ease: "linear" });
-        // The visitor picked another filter while these were fading.
-        if (mine !== turn.current) return;
+      } else {
+        // Drawing many items takes a moment, so the pressed key shows first.
+        await nextPaint();
       }
+      // The visitor picked another filter in the meantime.
+      if (mine !== turn.current) return;
 
       // Measured before clearing, so a second pick carries on from mid-slide.
       const before = measure();
