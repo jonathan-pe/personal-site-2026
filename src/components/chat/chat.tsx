@@ -2,7 +2,7 @@
 
 import { Dialog } from "@base-ui/react/dialog";
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 
@@ -42,6 +42,17 @@ function followVisibleArea(popup: HTMLElement | null) {
 export function Chat() {
   const [open, setOpen] = useState(false);
   const [opened, setOpened] = useState(false);
+
+  // iOS can scroll the page for the keyboard even while scrolling is off.
+  useEffect(() => {
+    if (!open || window.matchMedia("(min-width: 768px)").matches) return;
+    const top = window.scrollY;
+    const stay = () => {
+      if (window.scrollY !== top) window.scrollTo({ top, behavior: "instant" });
+    };
+    window.addEventListener("scroll", stay);
+    return () => window.removeEventListener("scroll", stay);
+  }, [open]);
 
   return (
     // Not modal, so visitors can follow a link in an answer and keep chatting.

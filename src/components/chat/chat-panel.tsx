@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { site } from "@/content/site";
 
 import { Answer } from "./answer";
+import { useCalmFocus } from "./use-calm-focus";
 
 const suggestions = [
   "What is Jonathan working on now?",
@@ -63,6 +64,7 @@ export function ChatPanel({ onNavigate }: { onNavigate: () => void }) {
   const { messages, sendMessage, status, stop, error } = useChat({ transport });
   const [question, setQuestion] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const calmFocus = useCalmFocus(inputRef);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const busy = status === "submitted" || status === "streaming";
@@ -71,7 +73,7 @@ export function ChatPanel({ onNavigate }: { onNavigate: () => void }) {
 
   useEffect(() => {
     // Not on phones, where it would open the keyboard over the suggestions.
-    if (hasRoomForKeyboard()) inputRef.current?.focus();
+    if (hasRoomForKeyboard()) inputRef.current?.focus({ preventScroll: true });
   }, []);
 
   // Scrolls only this box. scrollIntoView would move the page behind it too.
@@ -130,7 +132,7 @@ export function ChatPanel({ onNavigate }: { onNavigate: () => void }) {
                   className="key h-auto min-h-11 border-0 px-4 py-2 text-left text-base whitespace-normal"
                   onClick={() => {
                     ask(suggestion);
-                    if (hasRoomForKeyboard()) inputRef.current?.focus();
+                    if (hasRoomForKeyboard()) inputRef.current?.focus({ preventScroll: true });
                   }}
                 >
                   {suggestion}
@@ -183,11 +185,12 @@ export function ChatPanel({ onNavigate }: { onNavigate: () => void }) {
         onSubmit={(event) => {
           event.preventDefault();
           ask(question);
-          inputRef.current?.focus();
+          inputRef.current?.focus({ preventScroll: true });
         }}
       >
         <textarea
           ref={inputRef}
+          {...calmFocus}
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
           onKeyDown={(event) => {
