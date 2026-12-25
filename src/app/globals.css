@@ -194,6 +194,12 @@
   html {
     @apply font-sans scroll-smooth motion-reduce:scroll-auto;
   }
+  /* On phones the open chat covers the page, so the page shouldn't scroll. */
+  @media (width < 48rem) {
+    html:has([data-chat][data-open]) {
+      overflow: hidden;
+    }
+  }
   :root {
     color-scheme: light;
   }
