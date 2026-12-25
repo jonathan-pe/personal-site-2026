@@ -8,10 +8,12 @@ import { ArrowUpIcon, SquareIcon, XIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { maxAnswerLength, maxMessages, maxQuestionLength } from "@/chat/limits";
+import { GadgetIcon } from "@/components/site/gadget-icon";
 import { Button } from "@/components/ui/button";
 import { site } from "@/content/site";
 
 import { Answer } from "./answer";
+import { useCalmFocus } from "./use-calm-focus";
 
 const suggestions = [
   "What is Jonathan working on now?",
@@ -55,11 +57,15 @@ const transport = new DefaultChatTransport({
   },
 });
 
+const hasRoomForKeyboard = () =>
+  window.matchMedia("(min-width: 768px)").matches;
+
 export function ChatPanel({ onNavigate }: { onNavigate: () => void }) {
   const { messages, sendMessage, status, stop, error } = useChat({ transport });
   const [question, setQuestion] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const endRef = useRef<HTMLDivElement>(null);
+  const calmFocus = useCalmFocus(inputRef);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   const busy = status === "submitted" || status === "streaming";
   const last = messages.at(-1);
@@ -67,27 +73,42 @@ export function ChatPanel({ onNavigate }: { onNavigate: () => void }) {
 
   useEffect(() => {
     // Not on phones, where it would open the keyboard over the suggestions.
-    if (window.matchMedia("(min-width: 768px)").matches) inputRef.current?.focus();
+    if (hasRoomForKeyboard()) inputRef.current?.focus({ preventScroll: true });
   }, []);
 
+  // Scrolls only this box. scrollIntoView would move the page behind it too.
   useEffect(() => {
-    endRef.current?.scrollIntoView({ block: "end" });
+    const box = scrollRef.current!;
+    box.scrollTop = box.scrollHeight;
   }, [messages, status]);
+
+  // Keeps the latest answer in view when the keyboard makes the box shorter.
+  useEffect(() => {
+    const box = scrollRef.current!;
+    let height = box.clientHeight;
+    const observer = new ResizeObserver(() => {
+      const lost = height - box.clientHeight;
+      height = box.clientHeight;
+      if (lost > 0 && box.querySelector("[role=log]")) box.scrollTop += lost;
+    });
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, []);
 
   function ask(text: string) {
     if (busy || !text.trim()) return;
     sendMessage({ text: text.trim() });
     setQuestion("");
-    inputRef.current?.focus();
   }
 
   return (
     <>
-      <div className="flex items-center justify-between gap-4 border-b py-3 pr-3 pl-5">
-        <div>
+      <div className="flex touch-none items-center gap-3 border-b py-3 pr-3 pl-5">
+        <GadgetIcon className="size-9 shrink-0" />
+        <div className="flex-1">
           <Dialog.Title className="font-semibold">Ask about my work</Dialog.Title>
           <Dialog.Description className="text-sm text-muted-foreground">
-            An AI answers from this site. It can be wrong.
+            AI answers. They can be wrong.
           </Dialog.Description>
         </div>
         <Dialog.Close
@@ -98,7 +119,10 @@ export function ChatPanel({ onNavigate }: { onNavigate: () => void }) {
         </Dialog.Close>
       </div>
 
-      <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 text-base">
+      <div
+        ref={scrollRef}
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 text-base"
+      >
         {messages.length === 0 ? (
           <ul className="flex flex-col items-start gap-4">
             {suggestions.map((suggestion) => (
@@ -106,7 +130,10 @@ export function ChatPanel({ onNavigate }: { onNavigate: () => void }) {
                 <Button
                   variant="secondary"
                   className="key h-auto min-h-11 border-0 px-4 py-2 text-left text-base whitespace-normal"
-                  onClick={() => ask(suggestion)}
+                  onClick={() => {
+                    ask(suggestion);
+                    if (hasRoomForKeyboard()) inputRef.current?.focus({ preventScroll: true });
+                  }}
                 >
                   {suggestion}
                 </Button>
@@ -151,7 +178,6 @@ export function ChatPanel({ onNavigate }: { onNavigate: () => void }) {
             )}
           </div>
         )}
-        <div ref={endRef} />
       </div>
 
       <form
@@ -159,10 +185,12 @@ export function ChatPanel({ onNavigate }: { onNavigate: () => void }) {
         onSubmit={(event) => {
           event.preventDefault();
           ask(question);
+          inputRef.current?.focus({ preventScroll: true });
         }}
       >
         <textarea
           ref={inputRef}
+          {...calmFocus}
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
           onKeyDown={(event) => {
