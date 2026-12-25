@@ -1,32 +1,18 @@
 import type { Job, ProjectStatus } from "./types";
 
-const months = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
+// Kept in UTC, because time zones behind it can shift the month.
+const monthYear = (isoDate: string) =>
+  new Date(isoDate).toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 
-// Reads the string directly, because parsing it as a Date can shift the month
-// in time zones behind UTC.
-function monthYear(isoDate: string) {
-  const [year, month] = isoDate.split("-");
-  return `${months[Number(month) - 1]} ${year}`;
-}
-
-export function jobDates({ startDate, endDate }: Job) {
+export function jobDates({ startDate, endDate }: Pick<Job, "startDate" | "endDate">) {
   return `${monthYear(startDate)} to ${endDate ? monthYear(endDate) : "now"}`;
 }
 
-const statusLabels: Record<ProjectStatus, string> = {
+export const statusLabels: Record<ProjectStatus, string> = {
   live: "Live",
   "in-development": "In progress",
   archived: "Archived",

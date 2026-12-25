@@ -1,8 +1,7 @@
+import { memo } from "react";
 import Link from "next/link";
 
-import { ExternalLink } from "@/components/site/external-link";
-
-const linkClass = "font-medium underline underline-offset-3";
+import { ExternalLink, textLink } from "@/components/site/external-link";
 
 /** Turns **bold** and [links](/work/apple) into elements. */
 function inline(text: string, onNavigate: () => void) {
@@ -13,35 +12,28 @@ function inline(text: string, onNavigate: () => void) {
       if (bold) return <strong key={index}>{inline(bold[1], onNavigate)}</strong>;
 
       // The model often writes the address without making it a link.
-      if (/^[\w.+-]+@[\w.-]+$/.test(part)) {
-        return (
-          <a key={index} href={`mailto:${part}`} className={linkClass}>
-            {part}
-          </a>
-        );
-      }
-
-      const link = part.match(/^\[([^\]]+)\]\(([^\s)]+)\)$/);
-      if (!link) return part;
-      const [, label, href] = link;
+      const [, label, href] = /^[\w.+-]+@[\w.-]+$/.test(part)
+        ? [part, part, `mailto:${part}`]
+        : (part.match(/^\[([^\]]+)\]\(([^\s)]+)\)$/) ?? []);
+      if (!href) return part;
 
       if (/^\/(?!\/)/.test(href)) {
         return (
-          <Link key={index} href={href} className={linkClass} onClick={onNavigate}>
+          <Link key={index} href={href} className={textLink} onClick={onNavigate}>
             {label}
           </Link>
         );
       }
       if (href.startsWith("mailto:")) {
         return (
-          <a key={index} href={href} className={linkClass}>
+          <a key={index} href={href} className={textLink}>
             {label}
           </a>
         );
       }
       if (href.startsWith("https://")) {
         return (
-          <ExternalLink key={index} href={href} className={linkClass}>
+          <ExternalLink key={index} href={href} className={textLink}>
             {label}
           </ExternalLink>
         );
@@ -52,9 +44,10 @@ function inline(text: string, onNavigate: () => void) {
 
 /**
  * Shows the small part of Markdown the bot is told to use. The text comes from
- * a model, so it's never treated as HTML.
+ * a model, so it's never treated as HTML. Memoized, so earlier answers stay as
+ * they are while the visitor types or a new one arrives.
  */
-export function Answer({
+export const Answer = memo(function Answer({
   text,
   onNavigate,
 }: {
@@ -93,4 +86,4 @@ export function Answer({
       )}
     </div>
   );
-}
+});

@@ -44,8 +44,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   href={href}
                   title={label}
                   className={cn(
-                    buttonVariants({ variant: "secondary" }),
-                    "key size-12 border-0",
+                    buttonVariants({ variant: "key" }),
+                    "size-12",
                   )}
                 >
                   <Icon className="size-[22px]" aria-hidden="true" />

@@ -1,6 +1,8 @@
 export type Seo = {
   title: string | null;
   description: string | null;
+  /** The picture shown when a link to the page is shared. */
+  image: string | null;
 };
 
 export type Job = {
@@ -19,6 +21,18 @@ export type Job = {
   tech: string[];
   seo: Seo | null;
 };
+
+/** The parts of a job that its row on the home page shows. */
+export type JobRow = Pick<
+  Job,
+  | "slug"
+  | "company"
+  | "role"
+  | "startDate"
+  | "endDate"
+  | "frontendShare"
+  | "tech"
+>;
 
 export type ProjectStatus =
   | "live"
@@ -47,3 +61,9 @@ export type Project = {
   tech: string[];
   seo: Seo | null;
 };
+
+/** The parts of a project that its tile on the home page shows. */
+export type ProjectTile = Pick<
+  Project,
+  "slug" | "title" | "summary" | "status" | "tech"
+>;

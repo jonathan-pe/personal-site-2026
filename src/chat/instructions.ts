@@ -1,4 +1,5 @@
 import { focusLabel, jobDates, statusLabel } from "@/content/format";
+import { jobPath, projectPath } from "@/content/paths";
 import { site } from "@/content/site";
 import type { Job, Project } from "@/content/types";
 
@@ -9,7 +10,7 @@ function list(title: string, items: string[]) {
 function describeJob(job: Job) {
   return [
     `### ${job.role} at ${job.company}`,
-    `Page: /work/${job.slug}`,
+    `Page: ${jobPath(job.slug)}`,
     `Dates: ${jobDates(job)}`,
     job.frontendShare === null ? "" : `Focus: ${focusLabel(job.frontendShare)}`,
     job.summary ?? "",
@@ -25,7 +26,7 @@ function describeJob(job: Job) {
 function describeProject(project: Project) {
   return [
     `### ${project.title}`,
-    `Page: /projects/${project.slug}`,
+    `Page: ${projectPath(project.slug)}`,
     project.status ? `Status: ${statusLabel(project.status)}` : "",
     project.liveUrl ? `Site: ${project.liveUrl}` : "",
     ...project.repositories.map(

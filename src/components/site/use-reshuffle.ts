@@ -59,7 +59,7 @@ export function useReshuffle() {
   /** `update` must set the state that decides which items are shown. */
   return {
     root,
-    reshuffle: async (update: () => void, stays: (id: string) => boolean) => {
+    reshuffle: async (update: () => void, staying: Set<string>) => {
       const mine = ++turn.current;
       if (prefersCalm()) {
         clear();
@@ -74,7 +74,7 @@ export function useReshuffle() {
 
       const leaving = lists()
         .flatMap(itemsIn)
-        .filter((item) => !stays(item.dataset.item!));
+        .filter((item) => !staying.has(item.dataset.item!));
       if (leaving.length > 0) {
         await play(leaving, { opacity: 0 }, { duration: 0.09, ease: "linear" });
         // The visitor picked another filter while these were fading.

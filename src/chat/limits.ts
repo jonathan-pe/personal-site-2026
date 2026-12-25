@@ -5,5 +5,7 @@
 export const maxQuestionLength = 500;
 /** How much of the conversation is sent along, so long chats stay cheap. */
 export const maxMessages = 9;
-export const maxAnswerLength = 2000;
+const maxAnswerLength = 2000;
+export const maxLength = (role: string) =>
+  role === "user" ? maxQuestionLength : maxAnswerLength;
 export const maxBodyLength = 40_000;

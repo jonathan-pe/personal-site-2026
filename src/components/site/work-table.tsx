@@ -15,16 +15,17 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { jobDates } from "@/content/format";
-import type { Job } from "@/content/types";
+import { jobPath } from "@/content/paths";
+import type { JobRow } from "@/content/types";
+import { isPhone, phoneQuery } from "@/lib/screen";
 
 import { ArrowLink } from "./arrow-link";
 import { FocusBar } from "./focus-bar";
 import { hasDemo, JobDemo } from "./job-demo";
+import { jobItem } from "./reshuffle-items";
 
 const columns =
   "grid gap-x-6 gap-y-1.5 px-4 md:gap-x-4 md:grid-cols-[120px_minmax(0,1fr)_132px_170px_16px] md:px-7 lg:gap-x-6 lg:grid-cols-[170px_minmax(0,1fr)_200px_196px_16px]";
-
-const phoneQuery = "(max-width: 47.99rem)";
 
 function subscribeToPhone(onChange: () => void) {
   const query = matchMedia(phoneQuery);
@@ -35,7 +36,7 @@ function subscribeToPhone(onChange: () => void) {
 function useIsPhone() {
   return useSyncExternalStore(
     subscribeToPhone,
-    () => matchMedia(phoneQuery).matches,
+    isPhone,
     () => false,
   );
 }
@@ -47,14 +48,14 @@ export function WorkTable({
   jobs,
   highlights,
 }: {
-  jobs: Job[];
+  jobs: JobRow[];
   /** By job slug. Rendered on the server, so the Markdown library stays there. */
   highlights: Record<string, ReactNode>;
 }) {
   // Until the visitor opens or closes a row, the first job with a demo is open
   // on larger screens and everything is closed on phones.
   const [chosen, setChosen] = useState<string[] | null>(null);
-  const isPhone = useIsPhone();
+  const onPhone = useIsPhone();
 
   // Rows that a filter brings back, or a return to this page, would start the
   // meters again. Kept on <html> so it lasts until the site is reloaded. The
@@ -67,7 +68,7 @@ export function WorkTable({
   }, []);
 
   const demoJob = jobs.find((job) => hasDemo(job.slug));
-  const open = chosen ?? (demoJob && !isPhone ? [demoJob.slug] : []);
+  const open = chosen ?? (demoJob && !onPhone ? [demoJob.slug] : []);
 
   return (
     <div className="mb-2.5 overflow-hidden rounded-[20px] md:rounded-[28px] border bg-card shadow-[0_10px_0_var(--key-side)] text-card-foreground">
@@ -95,7 +96,7 @@ export function WorkTable({
           <AccordionItem
             key={job.slug}
             value={job.slug}
-            data-item={`job-${job.slug}`}
+            data-item={jobItem(job)}
           >
             <AccordionTrigger
               className={cn(
@@ -133,7 +134,7 @@ export function WorkTable({
                 <p className="text-[15px] leading-normal text-muted-foreground">
                   {job.tech.join(", ")}
                 </p>
-                <ArrowLink href={`/work/${job.slug}`} prefetch={true}>
+                <ArrowLink href={jobPath(job.slug)} prefetch={true}>
                   More about this role
                   <span className="sr-only"> at {job.company}</span>
                 </ArrowLink>

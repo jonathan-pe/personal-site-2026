@@ -3,12 +3,10 @@ import Link from "next/link";
 import { cn } from "cn";
 import ReactMarkdown, { type Components } from "react-markdown";
 
-import { ExternalLink } from "./external-link";
+import { ExternalLink, textLink } from "./external-link";
 
 // Only import this from server components. The library then runs at build time
 // and none of it is sent to visitors.
-
-const linkClass = "font-medium underline underline-offset-3";
 
 const components: Components = {
   strong: ({ children }) => (
@@ -22,13 +20,13 @@ const components: Components = {
   a: ({ href = "", children }) => {
     if (/^https?:/.test(href)) {
       return (
-        <ExternalLink href={href} className={linkClass}>
+        <ExternalLink href={href} className={textLink}>
           {children}
         </ExternalLink>
       );
     }
     return (
-      <Link href={href} className={linkClass}>
+      <Link href={href} className={textLink}>
         {children}
       </Link>
     );

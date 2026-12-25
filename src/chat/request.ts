@@ -1,9 +1,4 @@
-import {
-  maxAnswerLength,
-  maxBodyLength,
-  maxMessages,
-  maxQuestionLength,
-} from "./limits";
+import { maxBodyLength, maxLength, maxMessages } from "./limits";
 
 export type ChatTurn = { role: "user" | "assistant"; content: string };
 
@@ -31,8 +26,7 @@ export function parseChatRequest(body: string): ChatTurn[] | null {
     const { role, content } = (message ?? {}) as Record<string, unknown>;
     if (role !== "user" && role !== "assistant") return null;
     if (typeof content !== "string" || !content.trim()) return null;
-    if (content.length > (role === "user" ? maxQuestionLength : maxAnswerLength))
-      return null;
+    if (content.length > maxLength(role)) return null;
     turns.push({ role, content });
   }
 

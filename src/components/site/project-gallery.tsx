@@ -3,20 +3,22 @@ import Link from "next/link";
 import { cn } from "cn";
 
 import { statusLabel } from "@/content/format";
-import type { Project } from "@/content/types";
+import { projectPath } from "@/content/paths";
+import type { ProjectTile } from "@/content/types";
 
 import { ProjectArt } from "./project-art";
+import { projectItem } from "./reshuffle-items";
 
-export function ProjectGallery({ projects }: { projects: Project[] }) {
+export function ProjectGallery({ projects }: { projects: ProjectTile[] }) {
   return (
     <ul
       data-reshuffle="projects"
       className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,250px),1fr))] gap-x-6 gap-y-7"
     >
       {projects.map((project) => (
-        <li key={project.slug} data-item={`project-${project.slug}`} data-tile>
+        <li key={project.slug} data-item={projectItem(project)} data-tile>
           <Link
-            href={`/projects/${project.slug}`}
+            href={projectPath(project.slug)}
             prefetch={true}
             className="group flex gap-4 rounded-[22px] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 max-md:items-center md:flex-col md:gap-3"
           >

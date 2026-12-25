@@ -4,33 +4,33 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 
 import { useTileHover } from "./use-tile-hover";
 
-// One place per hour of the day. None of them change their clocks, so it's
-// always 5pm in exactly one.
-const zones = [
-  "Pacific/Fiji",
-  "Pacific/Noumea",
-  "Australia/Brisbane",
-  "Asia/Tokyo",
-  "Asia/Singapore",
-  "Asia/Bangkok",
-  "Asia/Dhaka",
-  "Asia/Karachi",
-  "Asia/Dubai",
-  "Africa/Nairobi",
-  "Africa/Johannesburg",
-  "Africa/Lagos",
-  "Africa/Accra",
-  "Atlantic/Cape_Verde",
-  "Atlantic/South_Georgia",
-  "America/Sao_Paulo",
-  "America/Puerto_Rico",
-  "America/Bogota",
-  "America/Costa_Rica",
-  "America/Phoenix",
-  "Pacific/Pitcairn",
-  "Pacific/Gambier",
-  "Pacific/Honolulu",
-  "Pacific/Pago_Pago",
+// One place per hour of the day, from 12 hours ahead of UTC to 11 behind. None
+// of them change their clocks, so it's always 5pm in exactly one.
+const cities = [
+  "Fiji",
+  "Noumea",
+  "Brisbane",
+  "Tokyo",
+  "Singapore",
+  "Bangkok",
+  "Dhaka",
+  "Karachi",
+  "Dubai",
+  "Nairobi",
+  "Johannesburg",
+  "Lagos",
+  "Accra",
+  "Cape Verde",
+  "South Georgia",
+  "Sao Paulo",
+  "Puerto Rico",
+  "Bogota",
+  "Costa Rica",
+  "Phoenix",
+  "Pitcairn",
+  "Gambier",
+  "Honolulu",
+  "Pago Pago",
 ];
 
 function subscribe(onChange: () => void) {
@@ -41,28 +41,12 @@ function subscribe(onChange: () => void) {
 const currentMinute = () => Math.floor(Date.now() / 60_000);
 
 function findCity(minute: number) {
-  const now = new Date(minute * 60_000);
-  const times = zones.map((zone) => {
-    const parts = new Intl.DateTimeFormat("en-US", {
-      timeZone: zone,
-      hour: "numeric",
-      minute: "2-digit",
-      hourCycle: "h23",
-    }).formatToParts(now);
-    const read = (type: string) =>
-      Number(parts.find((part) => part.type === type)?.value);
-    return { zone, hour: read("hour"), minute: read("minute") };
-  });
-
-  const match = times.find((time) => time.hour === 17);
-  if (!match) return null;
+  const hoursAhead = 17 - (Math.floor(minute / 60) % 24);
   return {
-    name: cityName(match.zone),
-    time: `5:${String(match.minute).padStart(2, "0")}pm`,
+    name: cities[(12 - hoursAhead + 24) % 24],
+    time: `5:${String(minute % 60).padStart(2, "0")}pm`,
   };
 }
-
-const cityName = (zone: string) => zone.split("/")[1].replaceAll("_", " ");
 
 /** Names a city where it's 5pm now. Prerenders as "somewhere". */
 export function FiveOClockCity() {
@@ -77,10 +61,10 @@ export function FiveOClockCity() {
     const timer = setTimeout(() => setFlips(flips - 1), 85);
     return () => clearTimeout(timer);
   }, [flips]);
-  // Every seventh zone, so the places are far apart.
+  // Every seventh one, so the places are far apart.
   const passing =
     flips > 0 && minute !== null
-      ? cityName(zones[(minute + flips * 7) % zones.length])
+      ? cities[(minute + flips * 7) % cities.length]
       : null;
 
   return (
