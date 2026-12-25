@@ -3,11 +3,11 @@ import Link from "next/link";
 import { cn } from "cn";
 
 import { statusLabel } from "@/content/format";
-import type { Project } from "@/content/types";
+import type { ProjectTile } from "@/content/types";
 
 import { ProjectArt } from "./project-art";
 
-export function ProjectGallery({ projects }: { projects: Project[] }) {
+export function ProjectGallery({ projects }: { projects: ProjectTile[] }) {
   return (
     <ul
       data-reshuffle="projects"

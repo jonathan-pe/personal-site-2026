@@ -28,7 +28,18 @@ export default async function HomePage() {
         <Gadget className="w-33 shrink-0 md:w-[min(23.5vw,300px)]" />
       </section>
       <Portfolio
-        jobs={jobs}
+        // Everything passed here is sent to the browser, so only what's shown is.
+        jobs={jobs.map(
+          ({ slug, company, role, startDate, endDate, frontendShare, tech }) => ({
+            slug,
+            company,
+            role,
+            startDate,
+            endDate,
+            frontendShare,
+            tech,
+          }),
+        )}
         highlights={Object.fromEntries(
           jobs.map(({ slug, highlights }) => [
             slug,
@@ -39,10 +50,13 @@ export default async function HomePage() {
             />,
           ]),
         )}
-        projects={projects.map((project) => ({
-          ...project,
+        projects={projects.map(({ slug, title, summary, status, tech }) => ({
+          slug,
+          title,
           // Each summary is inside a link, so it can't have links of its own.
-          summary: plainText(project.summary),
+          summary: plainText(summary),
+          status,
+          tech,
         }))}
       />
     </>

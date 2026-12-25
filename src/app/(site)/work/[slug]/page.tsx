@@ -7,6 +7,7 @@ import { hasDemo, JobDemo } from "@/components/site/job-demo";
 import { plainText } from "@/components/site/markdown";
 import { getJob, getJobs } from "@/content";
 import { focusLabel, jobDates } from "@/content/format";
+import { pageMetadata } from "@/content/metadata";
 
 export const ensureStatic = "navigation";
 // Waits for the slug before showing anything, so unknown jobs return a 404.
@@ -21,13 +22,12 @@ export async function generateMetadata({
 }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const job = await getJob((await params).slug);
   if (!job) return {};
-  return {
-    title: job.seo?.title ?? `${job.role} at ${job.company}`,
-    description:
-      job.seo?.description ??
-      (job.summary ? plainText(job.summary) : undefined),
-    alternates: { canonical: `/work/${job.slug}` },
-  };
+  return pageMetadata({
+    path: `/work/${job.slug}`,
+    title: `${job.role} at ${job.company}`,
+    description: job.summary ? plainText(job.summary) : undefined,
+    seo: job.seo,
+  });
 }
 
 export default async function JobPage({ params }: PageProps<"/work/[slug]">) {
@@ -50,7 +50,8 @@ export default async function JobPage({ params }: PageProps<"/work/[slug]">) {
             <Fact label="Focus">
               <FocusBar frontendShare={job.frontendShare} className="h-8" />
               <span aria-hidden="true" className="font-mono text-[15px]">
-                {focusLabel(job.frontendShare)}</span>
+                {focusLabel(job.frontendShare)}
+              </span>
             </Fact>
           )}
           {job.tech.length > 0 && (

@@ -22,7 +22,7 @@ function monthYear(isoDate: string) {
   return `${months[Number(month) - 1]} ${year}`;
 }
 
-export function jobDates({ startDate, endDate }: Job) {
+export function jobDates({ startDate, endDate }: Pick<Job, "startDate" | "endDate">) {
   return `${monthYear(startDate)} to ${endDate ? monthYear(endDate) : "now"}`;
 }
 

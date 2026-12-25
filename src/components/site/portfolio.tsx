@@ -3,7 +3,7 @@
 import { memo, type ReactNode, useMemo, useState } from "react";
 
 import { filterTech } from "@/content/site";
-import type { Job, Project } from "@/content/types";
+import type { JobRow, ProjectTile } from "@/content/types";
 
 import { ProjectGallery } from "./project-gallery";
 import { TechFilter } from "./tech-filter";
@@ -15,7 +15,7 @@ import { WorkTable } from "./work-table";
 const Work = memo(WorkTable);
 const Gallery = memo(ProjectGallery);
 
-const matching = <T extends Job | Project>(items: T[], tech: string | null) =>
+const matching = <T extends JobRow | ProjectTile>(items: T[], tech: string | null) =>
   items.filter((item) => tech === null || item.tech.includes(tech));
 
 /** The home page's work table and project gallery, sharing one filter. */
@@ -24,9 +24,9 @@ export function Portfolio({
   highlights,
   projects,
 }: {
-  jobs: Job[];
+  jobs: JobRow[];
   highlights: Record<string, ReactNode>;
-  projects: Project[];
+  projects: ProjectTile[];
 }) {
   // The key that's pressed changes at once. What's shown follows a moment
   // later, after the items that are leaving fade out.

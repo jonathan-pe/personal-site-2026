@@ -11,6 +11,7 @@ import { ProjectArt } from "@/components/site/project-art";
 import { buttonVariants } from "@/components/ui/button";
 import { getProject, getProjects } from "@/content";
 import { statusLabel } from "@/content/format";
+import { pageMetadata } from "@/content/metadata";
 
 export const ensureStatic = "navigation";
 // Waits for the slug before showing anything, so unknown projects return a 404.
@@ -25,11 +26,12 @@ export async function generateMetadata({
 }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const project = await getProject((await params).slug);
   if (!project) return {};
-  return {
-    title: project.seo?.title ?? project.title,
-    description: project.seo?.description ?? plainText(project.summary),
-    alternates: { canonical: `/projects/${project.slug}` },
-  };
+  return pageMetadata({
+    path: `/projects/${project.slug}`,
+    title: project.title,
+    description: plainText(project.summary),
+    seo: project.seo,
+  });
 }
 
 export default async function ProjectPage({

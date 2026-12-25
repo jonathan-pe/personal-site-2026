@@ -11,6 +11,7 @@ import { maxAnswerLength, maxMessages, maxQuestionLength } from "@/chat/limits";
 import { GadgetIcon } from "@/components/site/gadget-icon";
 import { Button } from "@/components/ui/button";
 import { site } from "@/content/site";
+import { isPhone } from "@/lib/screen";
 
 import { Answer } from "./answer";
 import { useCalmFocus } from "./use-calm-focus";
@@ -57,9 +58,6 @@ const transport = new DefaultChatTransport({
   },
 });
 
-const hasRoomForKeyboard = () =>
-  window.matchMedia("(min-width: 768px)").matches;
-
 export function ChatPanel({ onNavigate }: { onNavigate: () => void }) {
   const { messages, sendMessage, status, stop, error } = useChat({ transport });
   const [question, setQuestion] = useState("");
@@ -73,7 +71,7 @@ export function ChatPanel({ onNavigate }: { onNavigate: () => void }) {
 
   useEffect(() => {
     // Not on phones, where it would open the keyboard over the suggestions.
-    if (hasRoomForKeyboard()) inputRef.current?.focus({ preventScroll: true });
+    if (!isPhone()) inputRef.current?.focus({ preventScroll: true });
   }, []);
 
   // Scrolls only this box. scrollIntoView would move the page behind it too.
@@ -132,7 +130,7 @@ export function ChatPanel({ onNavigate }: { onNavigate: () => void }) {
                   className="key h-auto min-h-11 border-0 px-4 py-2 text-left text-base whitespace-normal"
                   onClick={() => {
                     ask(suggestion);
-                    if (hasRoomForKeyboard()) inputRef.current?.focus({ preventScroll: true });
+                    if (!isPhone()) inputRef.current?.focus({ preventScroll: true });
                   }}
                 >
                   {suggestion}

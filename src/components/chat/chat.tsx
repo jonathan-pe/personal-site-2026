@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { isPhone } from "@/lib/screen";
 
 import { ChatButtonFace } from "./chat-button-face";
 
@@ -45,7 +46,7 @@ export function Chat() {
 
   // iOS can scroll the page for the keyboard even while scrolling is off.
   useEffect(() => {
-    if (!open || window.matchMedia("(min-width: 768px)").matches) return;
+    if (!open || !isPhone()) return;
     const top = window.scrollY;
     const stay = () => {
       if (window.scrollY !== top) window.scrollTo({ top, behavior: "instant" });
@@ -90,7 +91,7 @@ export function Chat() {
           <ChatPanel
             onNavigate={() => {
               // On phones the chat covers the page that the link opens.
-              if (!window.matchMedia("(min-width: 768px)").matches) setOpen(false);
+              if (isPhone()) setOpen(false);
             }}
           />
         </Dialog.Popup>
